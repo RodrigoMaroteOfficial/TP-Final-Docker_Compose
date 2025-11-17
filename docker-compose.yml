@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # 1. Serviço do Site Estático (Nginx customizado)
+  site-nginx:
+    # 2. Buildar imagem customizada
+    build: . # O Dockerfile está neste diretório
+    container_name: site_estatico_custom
+    ports:
+      # Mapeia a porta 8080 do Windows para a porta 80 do container
+      - "8080:80"
+    restart: always
+
+  # 2. Serviço Simples (Exemplo: Servidor HTTP simples em Python)
+  app-simples:
+    image: python:3.9-slim # Imagem leve de Python
+    container_name: app_simples_http
+    command: python -m http.server 80 # Comando para iniciar um servidor HTTP simples
+    ports:
+      # Mapeia a porta 8081 do Windows para a porta 80 do container
+      - "8081:80"
+    working_dir: /usr/src/app
+    restart: always
